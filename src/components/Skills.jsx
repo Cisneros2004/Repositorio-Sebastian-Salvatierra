@@ -1,5 +1,15 @@
 import { motion } from "framer-motion";
-import { skills, techIcons } from "../data/portfolio";
+import { Monitor, Server, Database, Smartphone, Code, Wrench, Sparkles } from "lucide-react";
+import { skills, mainStack } from "../data/portfolio";
+
+const icons = {
+  monitor: Monitor,
+  server: Server,
+  database: Database,
+  smartphone: Smartphone,
+  code: Code,
+  wrench: Wrench,
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -22,76 +32,77 @@ export default function Skills() {
           viewport={{ once: true }}
           custom={0}
           variants={fadeUp}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <span className="text-violet-400 text-sm font-semibold tracking-widest uppercase">
             Tecnologías
           </span>
           <h2 className="text-4xl font-bold text-white mt-2">Mis habilidades</h2>
+          <p className="text-slate-400 mt-4 max-w-2xl mx-auto">
+            Herramientas y tecnologías con las que he construido aplicaciones web, móviles y
+            sistemas empresariales.
+          </p>
         </motion.div>
 
-        {/* Skill bars */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          {skills.map((group, gi) => (
-            <motion.div
-              key={group.category}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={gi + 1}
-              variants={fadeUp}
-              className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6"
-            >
-              <h3 className="text-white font-semibold mb-5 text-lg">
-                {group.category}
-              </h3>
-              <div className="space-y-4">
-                {group.items.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between text-sm mb-1.5">
-                      <span className="text-slate-300">{skill.name}</span>
-                      <span className="text-slate-500">{skill.level}%</span>
-                    </div>
-                    <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.2 }}
-                        className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-500"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Tech bubble grid */}
+        {/* Main stack */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          custom={5}
+          custom={1}
           variants={fadeUp}
-          className="flex flex-wrap justify-center gap-3"
+          className="flex flex-wrap items-center justify-center gap-3 mb-14"
         >
-          {techIcons.map((tech, i) => (
-            <motion.div
-              key={tech.name}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.4 }}
-              whileHover={{ scale: 1.1, y: -4 }}
-              className="flex items-center gap-2 px-4 py-2 bg-slate-900/80 border border-slate-700 hover:border-violet-600 rounded-xl text-slate-300 hover:text-white transition-all cursor-default"
+          <span className="flex items-center gap-2 text-sm text-slate-400 mr-1">
+            <Sparkles size={16} className="text-violet-400" />
+            Stack principal:
+          </span>
+          {mainStack.map((tech) => (
+            <span
+              key={tech}
+              className="px-4 py-1.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-violet-600/30 to-cyan-600/30 border border-violet-500/40"
             >
-              <span className="text-lg">{tech.icon}</span>
-              <span className="text-sm font-medium">{tech.name}</span>
-            </motion.div>
+              {tech}
+            </span>
           ))}
         </motion.div>
+
+        {/* Category cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skills.map((group, gi) => {
+            const Icon = icons[group.icon] ?? Code;
+            return (
+              <motion.div
+                key={group.category}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={gi + 2}
+                variants={fadeUp}
+                whileHover={{ y: -4 }}
+                className="group bg-slate-900/60 border border-slate-800 hover:border-violet-700/60 rounded-2xl p-6 transition-colors"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 group-hover:text-cyan-300 transition-colors">
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="text-white font-semibold text-lg">{group.category}</h3>
+                </div>
+                <p className="text-slate-500 text-sm mb-5">{group.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 rounded-lg text-sm text-slate-300 bg-slate-800/80 border border-slate-700 hover:border-violet-500 hover:text-white transition-colors cursor-default"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

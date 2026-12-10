@@ -101,7 +101,8 @@ export default function About() {
               {[
                 { icon: <MapPin size={15} />, text: personalInfo.location },
                 { icon: <GraduationCap size={15} />, text: "TECSUP — Diseño y Desarrollo de Software (2022–2024)" },
-                { icon: <Languages size={15} />, text: "Español · Inglés intermedio · Italiano intermedio" },
+                { icon: <GraduationCap size={15} />, text: "Universidad Continental — Experto en Microsoft Office Profesional (2024)" },
+                { icon: <Languages size={15} />, text: "Español nativo · Inglés intermedio · Italiano intermedio (en estudio)" },
                 { icon: <Briefcase size={15} />, text: "Disponible para trabajo presencial o remoto" },
               ].map(({ icon, text }) => (
                 <div key={text} className="flex items-start gap-3 text-slate-400">
